@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>惊喜</title>
+    <style>
+        .popup {
+            position: fixed;
+            padding: 20px;
+            background-color: pink;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            font-family: "楷体", "SimKai", serif;
+            font-size: 22px;
+            z-index: 1000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="createPopups()">点击获取惊喜</button>
+
+    <script>
+        function createPopups() {
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createPopup();
+                }, i * 100);
+            }
+        }
+
+        function createPopup() {
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.textContent = '可以做我女朋友嘛~';
+            
+            const x = Math.random() * (window.innerWidth - 250);
+            const y = Math.random() * (window.innerHeight - 50);
+            
+            popup.style.left = x + 'px';
+            popup.style.top = y + 'px';
+            
+            popup.onclick = function() {
+                document.body.removeChild(popup);
+            };
+            
+            document.body.appendChild(popup);
+        }
+    </script>
+</body>
+</html>
